@@ -2,6 +2,11 @@
 
 Note: Not all versions in this update log have been published yet. Please refer to the relevant pages on CurseForge and Modrinth, or the "Releases" section on GitHub.
 
+### 1.6.7-beta.4
+
+- Removed unnecessary residual translucent pixels in the textures, to avoid some textures that should have been rendered in the 'cutout' render layer being rendered in the 'translucent' render layer. Therefore, the issue of incorrect appearance of some road blocks in sulfur cubes due to being incorrectly rendered in the 'translucent' render layer has been fixed.
+- Removed the metadata from all textures, which may save some space.
+
 ### 1.6.7-beta.3
 
 - Fixed the issue that Color Tool wrongly uses `#wooden_slabs` tag when dyeing wool slabs in 26.3.
