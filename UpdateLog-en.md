@@ -2,6 +2,11 @@
 
 Note: Not all versions in this update log have been published yet. Please refer to the relevant pages on CurseForge and Modrinth, or the "Releases" section on GitHub.
 
+### 1.6.7-beta.5
+
+- Fixed the issue that in 26.3, texts on wall signs placed on the floor or the ceiling may be rendered in the wrong position and direction.
+- Fixed the issue that in 26.3, the block outline rendered when using some tools may cause conflicts to OIT.
+
 ### 1.6.7-beta.4
 
 - Removed unnecessary residual translucent pixels in the textures, to avoid some textures that should have been rendered in the 'cutout' render layer being rendered in the 'translucent' render layer. Therefore, the issue of incorrect appearance of some road blocks in sulfur cubes due to being incorrectly rendered in the 'translucent' render layer has been fixed.
