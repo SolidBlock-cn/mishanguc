@@ -5,7 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
@@ -19,7 +19,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
-import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -164,7 +163,7 @@ public class ColumnBuildingTool extends BlockToolItem implements HotbarScrollInt
 
   @Override
   public void onScroll(int selectedSlot, double scrollAmount, ServerPlayer player, ItemStack stack) {
-    final int length = Mth.clamp(getLength(stack) - (int) scrollAmount, 1, 64);
+    final int length = Math.clamp(getLength(stack) - (int) scrollAmount, 1, 64);
     stack.set(MishangucComponents.LENGTH, length);
   }
 
@@ -234,7 +233,7 @@ public class ColumnBuildingTool extends BlockToolItem implements HotbarScrollInt
 
   @Environment(EnvType.CLIENT)
   @Override
-  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelRenderContext context, BlockOutlineRenderState outlineRenderState) {
+  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelSubmitContext context, BlockOutlineRenderState outlineRenderState) {
     return BuildingToolState.render(context);
   }
 }

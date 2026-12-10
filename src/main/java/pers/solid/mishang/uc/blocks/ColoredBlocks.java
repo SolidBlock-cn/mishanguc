@@ -3,14 +3,16 @@ package pers.solid.mishang.uc.blocks;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.sounds.AmbientLeavesBlockSoundPlayer;
+import net.minecraft.world.level.material.MapColor;
 import pers.solid.mishang.uc.Mishanguc;
 import pers.solid.mishang.uc.annotations.MiningLevel;
 import pers.solid.mishang.uc.block.*;
 import pers.solid.mishang.uc.util.ModelReference;
 import pers.solid.mishang.uc.util.TextureMapReference;
+
+import java.util.Optional;
 
 /**
  * 此类包含迷上城建模组的所有染色方块。注意：这些方块通常需要适当配置好 mineable 标签（1.16.5 及以下版本，只需要在 FabricBlockSetting 中设置）以配置可破坏的方块。此外，还需要配置好 {@link Mishanguc#registerColoredBlocks()} 以配置方块与方块之间的对应关系。
@@ -175,14 +177,14 @@ public final class ColoredBlocks extends MishangucBlocks {
   public static final ColoredLeavesBlock COLORED_MANGROVE_LEAVES = register("colored_mangrove_leaves", settings -> new ColoredLeavesBlock(0.01F, settings, (leaves, blockLootTableGenerator) -> blockLootTableGenerator.createMangroveLeavesDrops(leaves), "block/mangrove_leaves"), Blocks.MANGROVE_LEAVES);
 
   @MiningLevel(MiningLevel.Tool.HOE)
-  public static final ColoredLeavesBlock COLORED_POPLAR_LEAVES = register("colored_poplar_leaves", settings -> new ColoredLeavesBlock(0.01F, AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE), settings, (leaves, blockLootTableGenerator) -> blockLootTableGenerator.createLeavesDrops(leaves, Blocks.POPLAR_SAPLING, 0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F), Mishanguc.id("block/pale_poplar_leaves")), Blocks.YELLOW_POPLAR_LEAVES);
+  public static final ColoredLeavesBlock COLORED_POPLAR_LEAVES = register("colored_poplar_leaves", settings -> new ColoredLeavesBlock(0.01F, Optional.of(AmbientLeavesBlockSoundPlayer.of(SoundEvents.POPLAR_LEAVES_AMBIENT, BlockTags.REQUIRED_FOR_POPLAR_LEAF_AMBIENCE)), settings, (leaves, blockLootTableGenerator) -> blockLootTableGenerator.createLeavesDrops(leaves, Blocks.POPLAR_SAPLING, 0.02F, 0.022222223F, 0.025F, 0.033333335F, 0.1F), Mishanguc.id("block/pale_poplar_leaves")), Blocks.YELLOW_POPLAR_LEAVES);
 
   @MiningLevel(MiningLevel.Tool.NONE)
-  public static final ColoredCubeBlock COLORED_PURE_BLOCK = register("colored_pure_block", settings -> ColoredCubeBlock.cubeAll(settings.mapColor(DyeColor.WHITE).strength(0.2f), "mishanguc:block/white_pure"));
+  public static final ColoredCubeBlock COLORED_PURE_BLOCK = register("colored_pure_block", settings -> ColoredCubeBlock.cubeAll(settings.mapColor(MapColor.SNOW).strength(0.2f), "mishanguc:block/white_pure"));
   @MiningLevel(MiningLevel.Tool.NONE)
   public static final ColoredCubeBlock COLORED_PURE_LIGHT = register("colored_pure_light", settings -> ColoredCubeBlock.cubeAll(settings, "mishanguc:block/white_pure"), WHITE_LIGHT_SETTINGS);
   @MiningLevel(MiningLevel.Tool.NONE)
-  public static final ColoredCubeBlock COLORED_PURE_BLOCK_WITHOUT_SHADE = register("colored_pure_block_without_shade", settings -> new ColoredCubeBlock(settings.mapColor(DyeColor.WHITE).strength(0.2f), ModelReference.COLORED_CUBE_ALL_WITHOUT_SHADE, TextureMapReference.all(Identifier.parse("mishanguc:block/white_pure"))), COLORED_PURE_BLOCK);
+  public static final ColoredCubeBlock COLORED_PURE_BLOCK_WITHOUT_SHADE = register("colored_pure_block_without_shade", settings -> new ColoredCubeBlock(settings.mapColor(MapColor.SNOW).strength(0.2f), ModelReference.COLORED_CUBE_ALL_WITHOUT_SHADE, TextureMapReference.all(Identifier.parse("mishanguc:block/white_pure"))), COLORED_PURE_BLOCK);
   @MiningLevel(MiningLevel.Tool.NONE)
   public static final ColoredCubeBlock COLORED_PURE_LIGHT_WITHOUT_SHADE = register("colored_pure_light_without_shade", settings -> new ColoredCubeBlock(settings, ModelReference.COLORED_CUBE_ALL_WITHOUT_SHADE, TextureMapReference.all(Identifier.parse("mishanguc:block/white_pure"))), WHITE_LIGHT_SETTINGS);
 

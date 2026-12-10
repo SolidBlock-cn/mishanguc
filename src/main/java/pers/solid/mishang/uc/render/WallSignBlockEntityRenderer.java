@@ -94,9 +94,9 @@ public class WallSignBlockEntityRenderer<T extends WallSignBlockEntity> implemen
     final Direction facing = state.facing;
     final AttachFace face = state.face;
     matrices.mulPose(new Matrix4f()
+        .rotateY(Mth.DEG_TO_RAD * -facing.toYRot())
         .rotateX( // todo 可能需要化为弧度
-            Mth.DEG_TO_RAD * (face == AttachFace.CEILING ? 90 : face == AttachFace.FLOOR ? -90 : 0))
-        .rotateY(Mth.DEG_TO_RAD * -facing.toYRot()));
+            Mth.DEG_TO_RAD * (face == AttachFace.CEILING ? 90 : face == AttachFace.FLOOR ? -90 : 0)));
     if (face != AttachFace.WALL) {
       matrices.mulPose(new Matrix4f().rotateZ(Mth.PI));
     }

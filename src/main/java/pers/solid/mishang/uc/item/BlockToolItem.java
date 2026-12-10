@@ -5,7 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvironmentInterface;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -155,7 +155,7 @@ public abstract class BlockToolItem extends Item implements RendersBlockOutline 
   public boolean renderBlockOutline(
       Player player,
       ItemStack itemStack,
-      LevelRenderContext context,
+      LevelSubmitContext context,
       BlockOutlineRenderState outlineRenderState) {
     final Vec3 cameraPos = context.levelState().cameraRenderState.pos;
     final BlockPos blockPos = outlineRenderState.pos();

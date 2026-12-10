@@ -8,7 +8,7 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.network.chat.Component;
@@ -60,8 +60,8 @@ public abstract class BlockEntityWithText extends BlockEntity {
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-    return saveWithoutMetadata(registryLookup);
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+    return saveWithoutMetadata(registries);
   }
 
   /**

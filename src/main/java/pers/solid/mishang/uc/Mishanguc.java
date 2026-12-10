@@ -17,7 +17,6 @@ import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.registry.FlammableBlockRegistry;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
@@ -26,7 +25,9 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -48,6 +49,7 @@ import pers.solid.mishang.uc.blockentity.BlockEntityWithText;
 import pers.solid.mishang.uc.blockentity.ColoredBlockEntity;
 import pers.solid.mishang.uc.blockentity.MishangucBlockEntities;
 import pers.solid.mishang.uc.blocks.*;
+import pers.solid.mishang.uc.dispenser.MishangucDispenseBehaviorTypes;
 import pers.solid.mishang.uc.item.*;
 import pers.solid.mishang.uc.mixin.PoiTypesAccessor;
 import pers.solid.mishang.uc.networking.*;
@@ -264,7 +266,7 @@ public class Mishanguc implements ModInitializer {
           for (Map.Entry<DyeColor, TagKey<Item>> entry : MishangUtils.DYE_ITEM_TAGS.get().entrySet()) {
             final ItemStack stack = player.getItemInHand(hand);
             if (stack.is(entry.getValue())) {
-              coloredBlockEntity.setColor(entry.getKey().getTextureDiffuseColor());
+              coloredBlockEntity.setColor(CommonColors.TEXTURE_TINT_COLORS.pick(entry.getKey())); // todo 是否等价于 getTextureDiffuseColor()
               blockEntity.setChanged();
               world.sendBlockUpdated(blockPos, blockEntity.getBlockState(), blockEntity.getBlockState(), Block.UPDATE_CLIENTS);
               stack.consume(1, player);
@@ -424,6 +426,7 @@ public class Mishanguc implements ModInitializer {
     Objects.requireNonNull(MishangucRules.CARRYING_TOOL_ACCESS);
     SpecialDrawableTypes.init();
     MishangucItemGroups.init();
+    MishangucDispenseBehaviorTypes.init();
     Validate.validState(!BlockMatchingRule.REGISTRY.isEmpty());
 
     registerEvents();
@@ -437,7 +440,7 @@ public class Mishanguc implements ModInitializer {
     registerColoredBlocks();
     registerColorfulBlocks();
 
-    PoiTypesAccessor.callRegister(BuiltInRegistries.POINT_OF_INTEREST_TYPE, ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("nether_portal")), ImmutableSet.copyOf(ColoredBlocks.COLORED_NETHER_PORTAL.getStateDefinition().getPossibleStates()), 0, 1);
+    PoiTypes.register(ResourceKey.create(Registries.POINT_OF_INTEREST_TYPE, id("nether_portal")), ImmutableSet.copyOf(ColoredBlocks.COLORED_NETHER_PORTAL.getStateDefinition().getPossibleStates()), 0, 1);
 
     FeatureRendererRegistry.register(SpecialDrawableFeatureRenderer.SpecialDrawableSubmit.TYPE, SpecialDrawableFeatureRenderer::new);
     MishangucEntityData.init();

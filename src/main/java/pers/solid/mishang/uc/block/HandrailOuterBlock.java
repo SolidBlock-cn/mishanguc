@@ -91,7 +91,7 @@ public abstract class HandrailOuterBlock<T extends HandrailBlock> extends Block 
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 
   @Nullable

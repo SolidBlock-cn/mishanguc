@@ -5,7 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvironmentInterface;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -57,7 +57,7 @@ public abstract class BlockToolItemWithEntity extends BlockToolItem implements R
 
   @Environment(EnvType.CLIENT)
   @Override
-  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelRenderContext context) {
+  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelSubmitContext context) {
     if (!(context.levelState().getData(MISHANG_BLOCK_OUTLINE) instanceof BlockToolStateWithEntity state)) {
       return;
     }

@@ -16,6 +16,7 @@ import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.network.chat.*;
 import net.minecraft.network.chat.contents.PlainTextContents;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -225,7 +226,7 @@ public class TextCopyToolItem extends BlockToolItem implements MishangucItem, Wi
         if (content == PlainTextContents.EMPTY || content instanceof final PlainTextContents plainTextContent && plainTextContent.text().isEmpty()) {
           continue;
         }
-        textContext.color = textFacing.getColor().getTextColor();
+        textContext.color = CommonColors.TEXTURE_TINT_COLORS.pick(textFacing.getColor()); //todo 改为.getTextColor();
 
         final Style style = textContext.text.getStyle();
         if (textContext.text.getContents() instanceof PlainTextContents && textContext.text.getSiblings().isEmpty() && style.getClickEvent() == null && style.getHoverEvent() == null && style.getFont() == null && style.getInsertion() == null) {

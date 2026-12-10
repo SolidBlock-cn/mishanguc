@@ -49,7 +49,7 @@ public class SignPresetGridWidget extends ContainerObjectSelectionList<SignPrese
     } else {
       description = idText;
     }
-    return new Button.Builder(signPreset.name(), button -> {
+    return Button.builder(signPreset.name(), button -> {
       for (TextContext textContext : signPreset.textContexts()) {
         final TextContext newTextContext = textContext.clone();
         screen.textFieldListWidget.addTextField(-1, newTextContext, false);
@@ -113,9 +113,9 @@ public class SignPresetGridWidget extends ContainerObjectSelectionList<SignPrese
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
       for (Button button : buttons) {
-        button.extractRenderState(graphics, mouseX, mouseY, a);
+        button.extractRenderState(graphics);
       }
     }
   }

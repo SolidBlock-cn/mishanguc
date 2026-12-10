@@ -1,6 +1,5 @@
 package pers.solid.mishang.uc;
 
-import com.google.common.base.Functions;
 import com.google.common.base.Suppliers;
 import com.google.common.collect.*;
 import com.mojang.datafixers.util.Pair;
@@ -55,7 +54,7 @@ public class MishangUtils {
   /**
    * @since 0.2.0 该字段为一个不可变的映射。
    */
-  public static final @Unmodifiable BiMap<DyeColor, Integer> COLOR_TO_OUTLINE_COLOR = Arrays.stream(DyeColor.values()).collect(ImmutableBiMap.toImmutableBiMap(Functions.identity(), MishangUtils::toSignOutlineColor));
+  public static final @Unmodifiable BiMap<DyeColor, Integer> COLOR_TO_OUTLINE_COLOR = ImmutableBiMap.of(); // Arrays.stream(DyeColor.values()).collect(ImmutableBiMap.toImmutableBiMap(Functions.identity(), MishangUtils::toSignOutlineColor)); todo 考虑重新实现
   private static final Supplier<ImmutableList<Block>> memoizedBlocks = Suppliers.memoize(MishangUtils::blocksInternal);
   private static final ImmutableSet<Block> WOODS = ImmutableSet.of(Blocks.OAK_WOOD, Blocks.SPRUCE_WOOD, Blocks.BIRCH_WOOD, Blocks.JUNGLE_WOOD, Blocks.ACACIA_WOOD, Blocks.DARK_OAK_WOOD, Blocks.MANGROVE_WOOD, Blocks.CRIMSON_HYPHAE, Blocks.WARPED_HYPHAE, Blocks.CHERRY_WOOD);
   private static final ImmutableSet<Block> STRIPPED_WOODS = ImmutableSet.of(Blocks.STRIPPED_OAK_WOOD, Blocks.STRIPPED_SPRUCE_WOOD, Blocks.STRIPPED_BIRCH_WOOD, Blocks.STRIPPED_JUNGLE_WOOD, Blocks.STRIPPED_ACACIA_WOOD, Blocks.STRIPPED_DARK_OAK_WOOD, Blocks.STRIPPED_MANGROVE_WOOD, Blocks.STRIPPED_CRIMSON_HYPHAE, Blocks.STRIPPED_WARPED_HYPHAE, Blocks.STRIPPED_CHERRY_WOOD);
@@ -159,23 +158,15 @@ public class MishangUtils {
    * @return 颜色枚举对象，可能为 null。
    */
   public static @Nullable DyeColor colorBySignColor(int signColor) {
-    for (DyeColor color : DyeColor.values()) {
-      if (color.getTextColor() == signColor) {
-        return color;
-      }
-    }
+//    for (DyeColor color : DyeColor.values()) {
+//      if (color.getTextColor() == signColor) {
+//        return color;
+//      }
+//    }
+    // todo 考虑 color.textColor
     return null;
   }
 
-  /**
-   * 将颜色转化为告示牌发光的颜色。
-   *
-   * @param color 颜色。
-   * @return 发光后颜色的整数值。
-   */
-  private static int toSignOutlineColor(DyeColor color) {
-    return toSignOutlineColor(color.getTextColor());
-  }
 
   /**
    * 将颜色转化为告示牌发光的颜色。若为黑色，则返回白色。
@@ -425,7 +416,7 @@ public class MishangUtils {
         }
         if (ops.getList(input).isSuccess()) {
           return COLOR_CODEC_LIST.decode(ops, input);
-        }
+        }/*
         if (ops.getMapValues(input).isSuccess()) {
           final DataResult<T> signResult = ops.get(input, "signColor");
           if (signResult.isSuccess()) return signResult.flatMap(t -> DyeColor.CODEC.map(DyeColor::getTextColor).decode(ops, t));
@@ -434,7 +425,8 @@ public class MishangUtils {
           final DataResult<T> mapResult = ops.get(input, "mapColor");
           if (mapResult.isSuccess()) return mapResult.flatMap(t -> DyeColor.CODEC.map(dyeColor -> dyeColor.getMapColor().col).decode(ops, t));
           return DataResult.error(() -> "Missing field: singColor, fireworkColor or mapColor");
-        }
+        }*/
+        // todo DyeColor 对应的 signColor、fireworkColor、mapColor 有无对应等价？
 
         return DataResult.error(() -> "Cannot parse color");
       }

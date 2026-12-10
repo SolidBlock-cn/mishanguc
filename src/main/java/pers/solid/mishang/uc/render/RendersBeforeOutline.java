@@ -2,8 +2,8 @@ package pers.solid.mishang.uc.render;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.Item;
@@ -25,7 +25,7 @@ public interface RendersBeforeOutline extends MishangRenderStateProvider {
    * @param stack   玩家持有此物品的手，可以用来指定只有玩家使用特定的手持有此物品时才会进行渲染。
    * @param context 当前渲染场景中的参数，参见 {@link LevelRenderEvents#BEFORE_GIZMOS}。
    */
-  void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelRenderContext context);
+  void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelSubmitContext context);
 
   LevelRenderEvents.BeforeGizmos DEBUG_RENDER = context -> {
     final LocalPlayer player = Minecraft.getInstance().player;

@@ -26,7 +26,7 @@ import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.util.Mth;
+import net.minecraft.util.CommonColors;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.DyeColor;
 import org.apache.commons.lang3.StringUtils;
@@ -124,7 +124,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   public final Button moveDownButton;
 
   {
-    addTextButton = new Button.Builder(Component.translatable("message.mishanguc.add_text"), button1 -> {
+    addTextButton = Button.builder(Component.translatable("message.mishanguc.add_text"), button1 -> {
       if (textFieldListWidget.selectedEntries.isEmpty()) {
         final TextFieldListWidget.Entry newEntry = textFieldListWidget.addEmptyTextField(-1);
         textFieldListWidget.setFocusedAndSelected(newEntry, false, false);
@@ -151,7 +151,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
       }
       setFocused(textFieldListWidget);
     }).pos(width / 2 - 120 - 100, 5).size(80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.add_text.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("message.mishanguc.keyboard_shortcut.equal")))))).build();
-    removeTextButton = new Button.Builder(Component.translatable("message.mishanguc.remove_text"), button -> {
+    removeTextButton = Button.builder(Component.translatable("message.mishanguc.remove_text"), button -> {
       if (textFieldListWidget.selectedEntries.isEmpty()) {
         return;
       }
@@ -168,7 +168,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         if (index >= 0) {
           textFieldListWidget.removeTextField(index);
           if (!textFieldListWidget.children().isEmpty()) {
-            final TextFieldListWidget.Entry nearbyEntry = textFieldListWidget.children().get(Mth.clamp(index - 1, 0, children().size() - 1));
+            final TextFieldListWidget.Entry nearbyEntry = textFieldListWidget.children().get(Math.clamp(index - 1, 0, children().size() - 1));
             if (entry == previouslySelected) {
               textFieldListWidget.setFocusedAndSelected(nearbyEntry, true, false);
             }
@@ -177,14 +177,14 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         }
       }
     }).bounds(width / 2 + 120 - 100, 5, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.remove_text.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("message.mishanguc.keyboard_shortcut.minus")))))).build();
-    moveUpButton = new Button.Builder(Component.translatable("message.mishanguc.moveUp"), button -> textFieldListWidget.moveUpEntries(textFieldListWidget.selectedEntries)).bounds(this.width - 20, 5, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.moveUp.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("key.keyboard.up")))))).build();
-    moveDownButton = new Button.Builder(Component.translatable("message.mishanguc.moveDown"), button -> textFieldListWidget.moveDownEntries(textFieldListWidget.selectedEntries)).bounds(this.width - 20, 5, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.moveDown.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("key.keyboard.down")))))).build();
+    moveUpButton = Button.builder(Component.translatable("message.mishanguc.moveUp"), button -> textFieldListWidget.moveUpEntries(textFieldListWidget.selectedEntries)).bounds(this.width - 20, 5, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.moveUp.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("key.keyboard.up")))))).build();
+    moveDownButton = Button.builder(Component.translatable("message.mishanguc.moveDown"), button -> textFieldListWidget.moveDownEntries(textFieldListWidget.selectedEntries)).bounds(this.width - 20, 5, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.moveDown.description").append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + Shift + ").append(Component.translatable("key.keyboard.down")))))).build();
   }
 
   /**
    * 上方第一行：清除按钮。
    */
-  public final Button clearButton = new Button.Builder(BUTTON_CLEAR_MESSAGE, button -> {
+  public final Button clearButton = Button.builder(BUTTON_CLEAR_MESSAGE, button -> {
     if (button.getMessage() == BUTTON_CLEAR_CONFIRM_MESSAGE) {
       textFieldListWidget.clearTextFields();
       button.setMessage(BUTTON_CLEAR_MESSAGE);
@@ -205,7 +205,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   /**
    * 没有添加文本时，显示的一条“点击此处添加文本”的消息。文本添加后，该按钮将消失。
    */
-  public final Button placeHolder = new Button.Builder(Component.translatable("message.mishanguc.add_first_text"), button -> {
+  public final Button placeHolder = Button.builder(Component.translatable("message.mishanguc.add_first_text"), button -> {
     final TextFieldListWidget.Entry newEntry = textFieldListWidget.addEmptyTextField(0);
     textFieldListWidget.setFocusedAndSelected(newEntry, false, false);
     setFocused(textFieldListWidget);
@@ -415,7 +415,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         return (float) dyeColor.getId();
       }
     }, (valueFunction, original) -> {
-      final int color = DyeColor.byId((int) valueFunction.get(original.floatValue())).getTextColor();
+      final int color = CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.byId((int) valueFunction.get(original.floatValue()))); // todo 考虑使用 textColor
       for (TextFieldListWidget.Entry entry : textFieldListWidget.selectedEntries) {
         entry.textContext.color = color;
       }
@@ -424,7 +424,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         return MishangUtils.describeColor(textFieldListWidget.getSelected().textContext.color);
       } else {
         final DyeColor dyeColor = DyeColor.byId((int) colorId);
-        return MishangUtils.describeColor(dyeColor.getTextColor(), Component.translatable("color.minecraft." + dyeColor.getSerializedName()));
+        return MishangUtils.describeColor(CommonColors.TEXTURE_TINT_COLORS.pick(dyeColor), Component.translatable("color.minecraft." + dyeColor.getSerializedName())); // todo 考虑使用 textColor
       }
     }).setRenderedNameSupplier((value, valueText) -> valueText);
     outlineColorButton = new FloatButtonWidget(0, 0, 70, 20, Component.translatable("message.mishanguc.outline_color"), button -> {
@@ -461,7 +461,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         outlineColor = MishangUtils.COLOR_TO_OUTLINE_COLOR.get(DyeColor.byId(colorIndex - 16));
         outlineColorType = OutlineColorType.CUSTOM;
       } else {
-        outlineColor = DyeColor.byId(colorIndex).getTextColor();
+        outlineColor = CommonColors.TEXTURE_TINT_COLORS.pick(DyeColor.byId(colorIndex)); // todo 考虑使用 textColor（下同）
         outlineColorType = OutlineColorType.CUSTOM;
       }
       for (TextFieldListWidget.Entry entry : textFieldListWidget.selectedEntries) {
@@ -483,13 +483,13 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         return MishangUtils.describeColor(textFieldListWidget.getSelected().textContext.outlineColor);
       } else if (colorIndex > 15 && textFieldListWidget.getSelected() != null) {
         final DyeColor color = DyeColor.byId((int) colorIndex - 16);
-        return Component.translatable("message.mishanguc.outline_color.relate", MishangUtils.describeColor(textFieldListWidget.getSelected().textContext.outlineColor, Component.translatable("message.mishanguc.outline_color.relate.$1")), MishangUtils.describeColor(color.getTextColor(), Component.translatable("color.minecraft." + color.getSerializedName())));
+        return Component.translatable("message.mishanguc.outline_color.relate", MishangUtils.describeColor(textFieldListWidget.getSelected().textContext.outlineColor, Component.translatable("message.mishanguc.outline_color.relate.$1")), MishangUtils.describeColor(CommonColors.TEXTURE_TINT_COLORS.pick(color), Component.translatable("color.minecraft." + color.getSerializedName())));
       } else {
         final DyeColor color = DyeColor.byId((int) colorIndex);
         if (color == null) {
           return Component.translatable("message.mishanguc.outline_color.none");
         }
-        return MishangUtils.describeColor(color.getTextColor(), Component.translatable("color.minecraft." + color.getSerializedName()));
+        return MishangUtils.describeColor(CommonColors.TEXTURE_TINT_COLORS.pick(color), Component.translatable("color.minecraft." + color.getSerializedName()));
       }
     }).setRenderedNameSupplier((value, valueText) -> {
       if (value == null) {
@@ -609,7 +609,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   public final EditBox customValueTextField;
 
   {
-    setCustomValueButton = new Button.Builder(Component.translatable("message.mishanguc.set_custom_value"), button -> {
+    setCustomValueButton = Button.builder(Component.translatable("message.mishanguc.set_custom_value"), button -> {
       isSelectingButtonToSetCustom = !isSelectingButtonToSetCustom;
       rebuildWidgets();
     }).bounds(this.width / 2, this.height - 50, 80, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.set_custom_value.description").append(CommonComponents.NEW_LINE).append(Component.translatable("message.mishanguc.set_custom_value.description.keyboard")).append(CommonComponents.NEW_LINE).append(MishangUtils.describeShortcut(Component.literal("Ctrl + E"))))).build();
@@ -676,7 +676,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   public final BooleanButtonWidget hideButton;
 
   {
-    flipButton = new Button.Builder(Component.translatable("message.mishanguc.flip"), button -> {
+    flipButton = Button.builder(Component.translatable("message.mishanguc.flip"), button -> {
       if (hasControlDown()) {
         for (TextFieldListWidget.Entry entry : textFieldListWidget.children()) {
           entry.textContext.flip();
@@ -687,9 +687,9 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         }
       }
     }).bounds(this.width / 2, this.height - 50, 40, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.flip.description"))).build();
-    finishButton = new Button.Builder(CommonComponents.GUI_DONE, buttonWidget -> this.finishEditing()).bounds(this.width / 2 - 100, this.height - 30, 170, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.finish.description"))).build();
-    cancelButton = new Button.Builder(CommonComponents.GUI_CANCEL, button -> this.cancelEditing()).bounds(this.width / 2, height - 30, 40, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.cancel.description"))).build();
-    rearrangeButton = new Button.Builder(Component.translatable("message.mishanguc.rearrange"), button -> rearrange()).bounds(this.width / 2, this.height - 50, 40, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.rearrange.tooltip"))).build();
+    finishButton = Button.builder(CommonComponents.GUI_DONE, buttonWidget -> this.finishEditing()).bounds(this.width / 2 - 100, this.height - 30, 170, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.finish.description"))).build();
+    cancelButton = Button.builder(CommonComponents.GUI_CANCEL, button -> this.cancelEditing()).bounds(this.width / 2, height - 30, 40, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.cancel.description"))).build();
+    rearrangeButton = Button.builder(Component.translatable("message.mishanguc.rearrange"), button -> rearrange()).bounds(this.width / 2, this.height - 50, 40, 20).tooltip(Tooltip.create(Component.translatable("message.mishanguc.rearrange.tooltip"))).build();
     hideButton = new BooleanButtonWidget(0, height - 25, 40, 20, Component.translatable("message.mishanguc.hide_gui"), booleanButtonWidget -> hidden || textFieldListWidget.isSimplified(), value -> {
       if (textFieldListWidget.isSimplified()) {
         textFieldListWidget.setSimplified(false);
@@ -787,7 +787,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
 
     // 添加按钮
 
-    this.addRenderableOnly(textFieldListWidget);
+    this.addRenderableWidget(textFieldListWidget);
 
     if (!isAcceptingCustomValue && !isSelectingButtonToSetCustom) {
       Arrays.stream(toolboxTop).forEach(this::addRenderableWidget);
@@ -875,12 +875,12 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   protected void updateContentVisibility() {
     final boolean visible = textFieldListWidget.children().isEmpty();
     for (Button textHolder : getTextHolders()) {
-      textHolder.visible = visible;
+      textHolder.setVisible(visible);
     }
-    signPresets.visible = visible;
+    signPresets.setVisible(visible);
     for (SignPresetGridWidget.Entry textHolder : signPresets.children()) {
       for (Button button : textHolder.buttons) {
-        button.visible = visible;
+        button.setVisible(visible);
       }
     }
 
@@ -891,14 +891,14 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   public static final Component HIDDEN_TEXT_NOTE = Component.translatable("message.mishanguc.hide_gui.note");
 
   @Override
-  public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+  public void extractRenderState(GuiGraphicsExtractor graphics) {
     if (hidden) {
-      hideButton.extractRenderState(graphics, mouseX, mouseY, delta);
+      hideButton.extractRenderState(graphics);
       MultiLineLabel.create(font, HIDDEN_TEXT_NOTE, width - 20).visitLines(TextAlignment.LEFT, 10, 10, 20, graphics.textRenderer());
       return;
     }
-    super.extractRenderState(graphics, mouseX, mouseY, delta);
-    if (placeHolder.visible) {
+    super.extractRenderState(graphics);
+    if (placeHolder.isVisible()) {
       final MutableComponent text0 = Component.translatable("message.mishanguc.or_use_preset");
       graphics.text(
           font,
@@ -939,7 +939,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
       accumulatedWidth += width;
     }
     for (AbstractWidget widget : widgets) {
-      widget.visible = true;
+      widget.setVisible(true);
       widget.setPosition(widget.getX() + width / 2 - accumulatedWidth / 2, y);
     }
   }
@@ -959,7 +959,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         return true;
       }
       if (element.mouseClicked(click, doubled)) {
-        if (element instanceof AbstractSelectionList<?> entryListWidget && entryListWidget.visible || element instanceof EditBox) {
+        if (element instanceof AbstractSelectionList<?> entryListWidget && entryListWidget.isVisible() || element instanceof EditBox) {
           this.setFocused(element);
         } else {
           setFocused(textFieldListWidget);
@@ -979,10 +979,10 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
     isSelectingButtonToSetCustom = false;
     for (GuiEventListener child : children()) {
       if (child instanceof AbstractWidget clickableWidget) {
-        clickableWidget.visible = clickableWidget == floatButtonWidget;
+        clickableWidget.setVisible(clickableWidget == floatButtonWidget);
       }
     }
-    textFieldListWidget.visible = true;
+    textFieldListWidget.setVisible(true);
     isAcceptingCustomValue = true;
     customValueTextField.setTextColor(0xffe0e0e0);
     customValueTextField.setSuggestion(null);
@@ -1092,7 +1092,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
     isAcceptingCustomValue = false;
     for (GuiEventListener child : children()) {
       if (child instanceof AbstractWidget clickableWidget) {
-        clickableWidget.visible = true;
+        clickableWidget.setVisible(true);
       }
     }
     setFocused(setCustomValueButton);
@@ -1208,7 +1208,7 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
         isSelectingButtonToSetCustom = false;
         rebuildWidgets();
         return true;
-      } else if (getFocused() instanceof FloatButtonWidget floatButtonWidget && floatButtonWidget.active && floatButtonWidget.visible) {
+      } else if (getFocused() instanceof FloatButtonWidget floatButtonWidget && floatButtonWidget.active && floatButtonWidget.isVisible()) {
         if (input.isSelection()) {
           floatButtonWidget.playDownSound(Minecraft.getInstance().getSoundManager());
           customValueStartAccepting(floatButtonWidget);
@@ -1270,6 +1270,6 @@ public abstract class AbstractSignBlockEditScreen<T extends BlockEntityWithText>
   }
 
   @Override
-  public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+  public void extractBackground(GuiGraphicsExtractor graphics) {
   }
 }

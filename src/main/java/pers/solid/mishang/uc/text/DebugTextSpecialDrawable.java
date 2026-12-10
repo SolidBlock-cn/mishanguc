@@ -5,7 +5,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.feature.TextFeatureRenderer;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -38,8 +38,8 @@ public record DebugTextSpecialDrawable(String text, TextContext textContext) imp
   }
 
   @Override
-  public void writeNbt(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-    SpecialDrawable.super.writeNbt(nbt, registryLookup);
+  public void writeNbt(CompoundTag nbt, HolderGetter.Provider registries) {
+    SpecialDrawable.super.writeNbt(nbt, registries);
     nbt.putString("text", text);
   }
 

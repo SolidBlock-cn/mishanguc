@@ -5,7 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvironmentInterface;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -187,7 +187,7 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
   public boolean renderBlockOutline(
       Player player,
       ItemStack itemStack,
-      LevelRenderContext context,
+      LevelSubmitContext context,
       BlockOutlineRenderState outlineRenderState) {
     final LevelRenderState worldRenderState = context.levelState();
     if (!(worldRenderState.getData(MishangRenderStateProvider.MISHANG_BLOCK_OUTLINE) instanceof ForcePlacingToolState state)) {
@@ -287,7 +287,7 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
 
   @Environment(EnvType.CLIENT)
   @Override
-  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelRenderContext context) {
+  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelSubmitContext context) {
     // 只在使用主手持有此物品时进行渲染。
     final PoseStack poseStack = context.poseStack();
 

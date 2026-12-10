@@ -120,7 +120,7 @@ public final class HandrailBlocks extends MishangucBlocks {
   public static final ColoredGlassHandrailBlock COLORED_DECORATED_MOSSY_COBBLESTONE_HANDRAIL = registerColoredGlassHandrail("colored_decorated_mossy_cobblestone_handrail", Blocks.MOSSY_COBBLESTONE, Block.Properties.ofFullCopy(Blocks.COBBLESTONE).strength(2.5f, 6f), "block/mossy_cobblestone", "block/white_concrete");
 
   @MiningLevel(level = MiningLevel.Level.STONE)
-  public static final ColorCollection<GlassHandrailBlock> DECORATED_IRON_HANDRAIL = ColorCollection.zipMap(ColorCollection.NAMES, ColorCollection.VALUES, (s, dyeColor) -> registerGlassHandrail(s + "_decorated_iron_handrail", Blocks.IRON_BLOCK, Block.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2.5f, 6f).mapColor(dyeColor), "block/iron_block", "block/" + s + "_concrete"));
+  public static final ColorCollection<GlassHandrailBlock> DECORATED_IRON_HANDRAIL = ColorCollection.zipMap(ColorCollection.NAMES, ColorCollection.VALUES, (s, dyeColor) -> registerGlassHandrail(s + "_decorated_iron_handrail", Blocks.IRON_BLOCK, Block.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2.5f, 6f).mapColor(MapColor.DYE_TO_DEFAULT_COLOR.pick(dyeColor)), "block/iron_block", "block/" + s + "_concrete"));
   /**
    * 可自定义染色的栏杆方块。
    */

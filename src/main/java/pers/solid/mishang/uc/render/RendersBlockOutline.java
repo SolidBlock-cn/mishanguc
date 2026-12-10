@@ -2,8 +2,8 @@ package pers.solid.mishang.uc.render;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
@@ -58,6 +58,6 @@ public interface RendersBlockOutline extends MishangRenderStateProvider {
   boolean renderBlockOutline(
       Player player,
       ItemStack itemStack,
-      LevelRenderContext context,
+      LevelSubmitContext context,
       BlockOutlineRenderState outlineRenderState);
 }

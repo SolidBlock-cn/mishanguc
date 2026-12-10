@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.feature.TextFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
@@ -97,8 +97,8 @@ public record TextureSpecialDrawable(Identifier identifier, TextContext textCont
   }
 
   @Override
-  public void writeNbt(CompoundTag nbt, HolderLookup.Provider registryLookup) {
-    SpecialDrawable.super.writeNbt(nbt, registryLookup);
+  public void writeNbt(CompoundTag nbt, HolderGetter.Provider registries) {
+    SpecialDrawable.super.writeNbt(nbt, registries);
     nbt.putString("texture", identifier.toString());
   }
 

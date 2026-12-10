@@ -46,7 +46,7 @@ public abstract class BlockMatchingRule implements StringRepresentable {
         @Override
         public boolean match(BlockState state1, BlockState state2) {
           // 仅限于 1.20 的临时解决方案
-          return state1.getSoundType() == state2.getSoundType() && state1.isAir() == state2.isAir();
+          return state1.getSounds().equals(state2.getSounds()) && state1.isAir() == state2.isAir();
         }
       }.register("same_material");
   public static final BlockMatchingRule ANY =

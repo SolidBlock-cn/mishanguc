@@ -125,7 +125,7 @@ public class WallLightBlock extends DirectionalBlock implements SimpleWaterlogge
   @Override
   public FluidState getFluidState(BlockState state) {
     return state.getValue(BlockStateProperties.WATERLOGGED)
-        ? Fluids.WATER.getSource(false)
+        ? Fluids.WATER.getSource()
         : super.getFluidState(state);
   }
 

@@ -12,7 +12,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.nbt.StringTag;
 import net.minecraft.util.Util;
 import org.apache.commons.io.file.PathUtils;
@@ -48,11 +48,11 @@ public final class SignPresets {
   /**
    * 在命令中提供告示牌预设 id 的建议。
    */
-  public static final SuggestionProvider<FabricClientCommandSource> SUGGEST_KEYS = (commandContext, suggestionsBuilder) -> SharedSuggestionProvider.suggest(REGISTRY.keySet().stream().map(StringTag::quoteAndEscape), suggestionsBuilder);
+  public static final SuggestionProvider<FabricClientCommandSource> SUGGEST_KEYS = (commandContext, suggestionsBuilder) -> SuggestionContext.suggest(REGISTRY.keySet().stream().map(StringTag::quoteAndEscape), suggestionsBuilder);
   /**
    * 在命令中提供告示牌预设 id 包括内置预设 id（可能实际已从注册表中移除）的建议。
    */
-  public static final SuggestionProvider<FabricClientCommandSource> SUGGEST_KEYS_AND_BUILTIN = (commandContext, suggestionsBuilder) -> SharedSuggestionProvider.suggest(Stream.concat(REGISTRY.keySet().stream(), BUILTIN.keySet().stream()).distinct().map(StringTag::quoteAndEscape), suggestionsBuilder);
+  public static final SuggestionProvider<FabricClientCommandSource> SUGGEST_KEYS_AND_BUILTIN = (commandContext, suggestionsBuilder) -> SuggestionContext.suggest(Stream.concat(REGISTRY.keySet().stream(), BUILTIN.keySet().stream()).distinct().map(StringTag::quoteAndEscape), suggestionsBuilder);
 
   // region text entries
   private static final TextContext DEFAULT_TEXT = Util.make(new TextContext(), textContext -> textContext.size = 6);

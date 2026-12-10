@@ -7,7 +7,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.TextFeatureRenderer;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -97,13 +97,13 @@ public interface SpecialDrawable extends Cloneable {
   SpecialDrawableType<? extends SpecialDrawable> getType();
 
   @Contract(mutates = "param1")
-  default void writeNbt(CompoundTag nbt, HolderLookup.@Nullable Provider registryLookup) {
+  default void writeNbt(CompoundTag nbt, HolderGetter.@Nullable Provider registries) {
     nbt.putString("id", getId());
   }
 
-  default CompoundTag createNbt(HolderLookup.@Nullable Provider registryLookup) {
+  default CompoundTag createNbt(HolderGetter.@Nullable Provider registries) {
     final CompoundTag nbt = new CompoundTag();
-    writeNbt(nbt, registryLookup);
+    writeNbt(nbt, registries);
     return nbt;
   }
 

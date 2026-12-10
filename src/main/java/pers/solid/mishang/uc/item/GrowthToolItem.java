@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -34,10 +33,9 @@ import java.util.Collections;
 import java.util.List;
 
 @ApiStatus.AvailableSince("0.2.4")
-public class GrowthToolItem extends Item implements InteractsWithEntity, MishangucItem, DispenseItemBehavior, WithMishangTooltip {
+public class GrowthToolItem extends Item implements InteractsWithEntity, MishangucItem, WithMishangTooltip {
   public GrowthToolItem(Properties settings) {
     super(settings);
-    DispenserBlock.registerBehavior(this, this);
   }
 
   @Override
@@ -174,8 +172,7 @@ public class GrowthToolItem extends Item implements InteractsWithEntity, Mishang
     return actionResult;
   }
 
-  @Override
-  public ItemStack dispense(BlockSource pointer, ItemStack stack) {
+  public static ItemStack dispense(BlockSource pointer, ItemStack stack) {
     final int damage = apply(null, pointer.level(), Vec3.atCenterOf(pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING), 4)), true);
     stack.hurtAndBreak(damage, pointer.level(), null, item -> {});
     return stack;

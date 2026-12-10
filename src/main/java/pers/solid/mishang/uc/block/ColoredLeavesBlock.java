@@ -33,6 +33,7 @@ import pers.solid.mishang.uc.blockentity.SimpleColoredBlockEntity;
 import pers.solid.mishang.uc.item.ColoredTintSource;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BiFunction;
 
 @ApiStatus.AvailableSince("0.2.4")
@@ -41,22 +42,22 @@ public class ColoredLeavesBlock extends FallingParticlesLeavesBlock implements C
   private final Identifier texture;
 
 
-  public ColoredLeavesBlock(final float leafParticleChance, final AmbientLeavesBlockSoundPlayer ambientLeavesBlockSoundPlayer, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, Identifier texture) {
+  public ColoredLeavesBlock(final float leafParticleChance, final Optional<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, Identifier texture) {
     super(leafParticleChance, ambientLeavesBlockSoundPlayer, settings);
     this.lootBuilder = lootBuilder;
     this.texture = texture;
   }
 
-  public ColoredLeavesBlock(final float leafParticleChance, final AmbientLeavesBlockSoundPlayer ambientLeavesBlockSoundPlayer, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, String texture) {
+  public ColoredLeavesBlock(final float leafParticleChance, final Optional<AmbientLeavesBlockSoundPlayer> ambientLeavesBlockSoundPlayer, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, String texture) {
     this(leafParticleChance, ambientLeavesBlockSoundPlayer, settings, lootBuilder, Identifier.parse(texture));
   }
 
   public ColoredLeavesBlock(final float leafParticleChance, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, String texture) {
-    this(leafParticleChance, AmbientLeavesBlockSoundPlayer.noAmbientSound(), settings, lootBuilder, Identifier.parse(texture));
+    this(leafParticleChance, Optional.empty(), settings, lootBuilder, Identifier.parse(texture));
   }
 
   public ColoredLeavesBlock(final float leafParticleChance, Properties settings, @Nullable BiFunction<Block, BlockLootSubProvider, LootTable.Builder> lootBuilder, Identifier texture) {
-    this(leafParticleChance, AmbientLeavesBlockSoundPlayer.noAmbientSound(), settings, lootBuilder, texture);
+    this(leafParticleChance, Optional.empty(), settings, lootBuilder, texture);
   }
 
   @Override

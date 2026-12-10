@@ -52,7 +52,7 @@ public class StandingSignBlockEditScreen extends AbstractSignBlockEditScreen<Sta
   }
 
 
-  public final Button copyFromBackButton = new Button.Builder(Component.translatable("message.mishanguc.copy_from_back"), button -> {
+  public final Button copyFromBackButton = Button.builder(Component.translatable("message.mishanguc.copy_from_back"), button -> {
     final StandingSignBlockEntity entity = this.entity;
     if (entity.editedSide == null) {
       return;

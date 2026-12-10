@@ -3,6 +3,7 @@ package pers.solid.mishang.uc;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.serialization.DataResult;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -12,7 +13,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.commands.CommandBuildContext;
-import net.minecraft.commands.arguments.ComponentArgument;
 import net.minecraft.commands.arguments.CompoundTagArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -157,14 +157,15 @@ public enum SignPresetCommand implements ClientCommandRegistrationCallback {
 
     final List<TextContext> textContextsCopy = textContexts.stream().map(TextContext::clone).toList();
     final String id = getString(commandContext, "id");
-    final RegistryOps<Tag> nbtOps = source.registryAccess().createSerializationContext(NbtOps.INSTANCE);
+    final RegistryOps<Tag> nbtOps = source.holderLookups().createSerializationContext(NbtOps.INSTANCE);
     final Optional<Component> name;
     if (args == null || !args.contains("name")) {
       name = Optional.empty();
     } else {
+      // 不使用 registryOps 也没问题？（下同，各 NbtOps.INSTANCE）
       final DataResult<Component> result = ComponentSerialization.CODEC.parse(nbtOps, args.get("name"));
       if (result instanceof DataResult.Error<Component> error) {
-        throw ComponentArgument.ERROR_INVALID_COMPONENT.create(error.message());
+        throw new DynamicCommandExceptionType(message -> Component.translatableEscape("argument.component.invalid", message)).create(error.message());
       }
       name = result.result();
     }
@@ -174,7 +175,7 @@ public enum SignPresetCommand implements ClientCommandRegistrationCallback {
     } else {
       final DataResult<Component> result = ComponentSerialization.CODEC.parse(nbtOps, args.get("description"));
       if (result instanceof DataResult.Error<Component> error) {
-        throw ComponentArgument.ERROR_INVALID_COMPONENT.create(error.message());
+        throw new DynamicCommandExceptionType(message -> Component.translatableEscape("argument.component.invalid", message)).create(error.message());
       }
       description = result.result();
     }

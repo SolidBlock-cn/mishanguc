@@ -11,7 +11,7 @@ import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvironmentInterface;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.tag.convention.v2.ConventionalItemTags;
 import net.fabricmc.loader.api.FabricLoader;
@@ -256,7 +256,7 @@ public class SlabToolItem extends Item implements RendersBlockOutline, Mishanguc
 
   @Environment(EnvType.CLIENT)
   @Override
-  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelRenderContext context, BlockOutlineRenderState outlineRenderState) {
+  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelSubmitContext context, BlockOutlineRenderState outlineRenderState) {
     if (!(context.levelState().getData(MISHANG_BLOCK_OUTLINE) instanceof SlabToolState state)) {
       return true;
     }

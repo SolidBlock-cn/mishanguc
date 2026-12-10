@@ -29,5 +29,6 @@ public class MishangucDataGeneration implements DataGeneratorEntrypoint {
     pack.addProvider(MishangucModelProvider::new);
     final MishangucBlockTagProvider mishangucBlockTagProvider = pack.addProvider(MishangucBlockTagProvider::new);
     pack.addProvider((output, registriesFuture) -> mishangucBlockTagProvider.affiliate);
+    pack.addProvider(MishangucDispenseBehaviorProvider::new);
   }
 }

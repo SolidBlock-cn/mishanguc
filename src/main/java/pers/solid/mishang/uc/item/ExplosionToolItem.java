@@ -5,7 +5,6 @@ import net.minecraft.advancements.predicates.entity.EntityFlagsPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.particles.ExplosionParticleInfo;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -14,7 +13,6 @@ import net.minecraft.network.protocol.game.ClientboundExplodePacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -41,10 +39,9 @@ import pers.solid.mishang.uc.util.WithMishangTooltip;
 import java.util.List;
 import java.util.Optional;
 
-public class ExplosionToolItem extends Item implements HotbarScrollInteraction, DispenseItemBehavior, WithMishangTooltip {
+public class ExplosionToolItem extends Item implements HotbarScrollInteraction, WithMishangTooltip {
   public ExplosionToolItem(Properties settings) {
     super(settings.component(MishangucComponents.EXPLOSION_TOOL_DATA, ExplosionToolComponent.DEFAULT));
-    DispenserBlock.registerBehavior(this, this);
   }
 
   @Override
@@ -76,8 +73,7 @@ public class ExplosionToolItem extends Item implements HotbarScrollInteraction, 
 
     for (ServerPlayer serverPlayerEntity : serverWorld.players()) {
       if (serverPlayerEntity.distanceToSqr(pos) < 4096.0) {
-        Optional<Vec3> optional = Optional.ofNullable(explosionImpl.getHitPlayers().get(serverPlayerEntity));
-        serverPlayerEntity.connection.send(new ClientboundExplodePacket(pos, explosionImpl.radius(), blocksCount, optional, particleEffect, SoundEvents.GENERIC_EXPLODE, EXPLOSION_BLOCK_PARTICLES, true));
+        serverPlayerEntity.connection.send(new ClientboundExplodePacket(pos, explosionImpl.radius(), blocksCount, Optional.of(particleEffect), Optional.of(SoundEvents.GENERIC_EXPLODE), EXPLOSION_BLOCK_PARTICLES));
       }
     }
 
@@ -125,7 +121,7 @@ public class ExplosionToolItem extends Item implements HotbarScrollInteraction, 
   @Override
   public void onScroll(int selectedSlot, double scrollAmount, ServerPlayer player, ItemStack stack) {
     final boolean creative = player.isCreative();
-    final float power = Mth.clamp(stack.getOrDefault(MishangucComponents.EXPLOSION_TOOL_DATA, ExplosionToolComponent.DEFAULT).power() - (float) scrollAmount, creative ? -128 : 0, creative ? 128 : 64);
+    final float power = Math.clamp(stack.getOrDefault(MishangucComponents.EXPLOSION_TOOL_DATA, ExplosionToolComponent.DEFAULT).power() - (float) scrollAmount, creative ? -128 : 0, creative ? 128 : 64);
     stack.update(MishangucComponents.EXPLOSION_TOOL_DATA, ExplosionToolComponent.DEFAULT, c -> c.withPower(power));
   }
 
@@ -137,8 +133,7 @@ public class ExplosionToolItem extends Item implements HotbarScrollInteraction, 
       .add(new ExplosionParticleInfo(ParticleTypes.SMOKE, 1.0F, 1.0F))
       .build();
 
-  @Override
-  public ItemStack dispense(BlockSource pointer, ItemStack stack) {
+  public static ItemStack dispense(BlockSource pointer, ItemStack stack) {
     final ServerLevel serverWorld = pointer.level();
     if (!serverWorld.getGameRules().get(MishangucRules.EXPLOSION_TOOL_ACCESS).hasAccess(null)) {
       return stack;
@@ -162,8 +157,7 @@ public class ExplosionToolItem extends Item implements HotbarScrollInteraction, 
 
       for (ServerPlayer serverPlayerEntity : serverWorld.players()) {
         if (serverPlayerEntity.distanceToSqr(Vec3.atCenterOf(pos)) < 4096.0) {
-          Optional<Vec3> optional = Optional.ofNullable(explosionImpl.getHitPlayers().get(serverPlayerEntity));
-          serverPlayerEntity.connection.send(new ClientboundExplodePacket(Vec3.atCenterOf(pos), explosionImpl.radius(), blockCount, optional, particleEffect, SoundEvents.GENERIC_EXPLODE, EXPLOSION_BLOCK_PARTICLES, true));
+          serverPlayerEntity.connection.send(new ClientboundExplodePacket(Vec3.atCenterOf(pos), explosionImpl.radius(), blockCount, Optional.of(particleEffect), Optional.of(SoundEvents.GENERIC_EXPLODE), EXPLOSION_BLOCK_PARTICLES));
         }
       }
       stack.hurtAndBreak((int) component.power(), serverWorld, null, item -> {});

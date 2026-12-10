@@ -12,6 +12,7 @@ import org.apache.commons.lang3.Validate;
 import org.jetbrains.annotations.ApiStatus;
 import pers.solid.mishang.uc.Mishanguc;
 import pers.solid.mishang.uc.components.MishangucComponents;
+import pers.solid.mishang.uc.dispenser.MishangucDispenseBehaviorIds;
 import pers.solid.mishang.uc.util.ColorMixtureType;
 
 import java.util.ArrayList;
@@ -55,7 +56,7 @@ public final class MishangucItems {
 
   public static final OmnipotentToolItem OMNIPOTENT_TOOL = register("omnipotent_tool", settings -> new OmnipotentToolItem(settings.fireResistant().rarity(Rarity.EPIC).stacksTo(1)));
 
-  public static final ExplosionToolItem EXPLOSION_TOOL = register("explosion_tool", settings -> new ExplosionToolItem(settings.durability(1024)));
+  public static final ExplosionToolItem EXPLOSION_TOOL = register("explosion_tool", settings -> new ExplosionToolItem(settings.durability(1024).dispensed(MishangucDispenseBehaviorIds.EXPLOSION)));
 
   @ApiStatus.AvailableSince("0.2.1")
   public static final ColorToolItem COLOR_TOOL = register("color_tool", settings -> new ColorToolItem(settings.durability(1024).component(MishangucComponents.OPACITY, 1f).component(MishangucComponents.COLOR_MIXTURE_TYPE, ColorMixtureType.NORMAL), null));
@@ -65,10 +66,10 @@ public final class MishangucItems {
   @ApiStatus.AvailableSince("0.2.4")
   public static final TpToolItem TP_TOOL = register("tp_tool", settings -> new TpToolItem(settings.durability(2048)));
   @ApiStatus.AvailableSince("0.2.4")
-  public static final GrowthToolItem GROWTH_TOOL = register("growth_tool", settings -> new GrowthToolItem(settings.durability(1024)));
+  public static final GrowthToolItem GROWTH_TOOL = register("growth_tool", settings -> new GrowthToolItem(settings.durability(1024).dispensed(MishangucDispenseBehaviorIds.GROWTH)));
   @ApiStatus.AvailableSince("0.2.4")
   public static final CarryingToolItem CARRYING_TOOL = register("carrying_tool", settings -> new CarryingToolItem(settings.stacksTo(1), null));
-  public static final IceSnowTool ICE_SNOW_TOOL = register("ice_snow_tool", settings -> new IceSnowTool(settings.durability(128)));
+  public static final IceSnowTool ICE_SNOW_TOOL = register("ice_snow_tool", settings -> new IceSnowTool(settings.durability(128).dispensed(MishangucDispenseBehaviorIds.ICE_SNOW)));
 
   private MishangucItems() {
   }

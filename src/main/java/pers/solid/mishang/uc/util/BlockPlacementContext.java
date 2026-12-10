@@ -16,8 +16,12 @@ import net.minecraft.world.item.component.TypedEntityData;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.GameMasterBlock;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.sounds.BlockSoundSet;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SlabType;
@@ -278,13 +282,15 @@ public class BlockPlacementContext {
    * manually check it.
    */
   public void playSound() {
-    SoundType blockSoundGroup = stateToPlace.getSoundType();
-    world.playSound(
-        player,
-        posToPlace,
-        blockSoundGroup.getPlaceSound(),
-        SoundSource.BLOCKS,
-        (blockSoundGroup.getVolume() + 1.0F) / 2.0F,
-        blockSoundGroup.getPitch() * 0.8F);
+    BlockSoundSet blockSoundSet = stateToPlace.getSounds(world);
+    if (blockSoundSet.placeSound().isPresent()) {
+      world.playSound(
+          player,
+          posToPlace,
+          blockSoundSet.placeSound().get(),
+          SoundSource.BLOCKS,
+          (blockSoundSet.volume() + 1.0F) / 2.0F,
+          blockSoundSet.pitch() * 0.8F);
+    }
   }
 }

@@ -12,6 +12,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractSelectionList;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
@@ -25,7 +26,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.SnbtGrammar;
 import net.minecraft.nbt.Tag;
@@ -36,6 +36,7 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.PlainTextContents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
+import net.minecraft.util.parsing.packrat.commands.CommandParserState;
 import net.minecraft.util.parsing.packrat.commands.Grammar;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
@@ -248,8 +249,8 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
   }
 
   @Override
-  public void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-    super.extractWidgetRenderState(graphics, mouseX, mouseY, a);
+  public void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    super.extractWidgetRenderState(graphics);
   }
 
   @Override
@@ -291,8 +292,8 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
     super.extractListSeparators(graphics);
     if (simplified) {
       // 简化模式下，多显示一个。
-      Identifier identifier2 = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : Screen.INWORLD_FOOTER_SEPARATOR;
-      graphics.blit(RenderPipelines.GUI_TEXTURED, identifier2, this.getX(), this.getY() + heightForBackground, 0.0F, 0.0F, this.getWidth(), 2, 32, 2);
+      Identifier identifier2 = this.minecraft.level == null ? Screen.FOOTER_SEPARATOR : Identifier.withDefaultNamespace("textures/gui/inworld_footer_separator.png") /* Screen.INWORLD_FOOTER_SEPARATOR */;
+      graphics.blit(GuiPipeline.TEXTURED, identifier2, this.getX(), this.getY() + heightForBackground, 0.0F, 0.0F, this.getWidth(), 2, 32, 2);
     }
   }
 
@@ -300,8 +301,8 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
   @Override
   protected void extractListBackground(GuiGraphicsExtractor graphics) {
     Identifier identifier = background;
-    graphics.blit(RenderPipelines.GUI_TEXTURED, identifier, this.getX(), 0, 0, 0, this.getWidth(), this.getY(), 32, 32);
-    graphics.blit(RenderPipelines.GUI_TEXTURED, identifier, this.getX(), getY() + heightForBackground, 0, 0, this.getWidth(), heightForBackground, 32, 32);
+    graphics.blit(GuiPipeline.TEXTURED, identifier, this.getX(), 0, 0, 0, this.getWidth(), this.getY(), 32, 32);
+    graphics.blit(GuiPipeline.TEXTURED, identifier, this.getX(), getY() + heightForBackground, 0, 0, this.getWidth(), heightForBackground, 32, 32);
   }
 
   /**
@@ -370,9 +371,9 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
           }
           case "nbt" -> {
             try {
-              final Grammar<Tag> parser = SnbtGrammar.createParser(NbtOps.INSTANCE);
+              final Grammar<CommandParserState, Tag> parser = SnbtGrammar.createParser(NbtOps.INSTANCE);
               final StringReader reader = new StringReader(value);
-              final Tag nbtElement = parser.parseForCommands(reader);
+              final Tag nbtElement = parser.parseForCommands(CommandParserState.simple(reader));
               if (reader.canRead()) {
                 throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.dispatcherUnknownArgument().createWithContext(reader);
               }
@@ -570,8 +571,8 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
     }
 
     @Override
-    public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
-      textFieldWidget.extractRenderState(graphics, mouseX, mouseY, deltaTicks);
+    public void extractContent(GuiGraphicsExtractor graphics, boolean hovered) {
+      textFieldWidget.extractRenderState(graphics);
     }
 
     @Override
@@ -606,7 +607,7 @@ public class TextFieldListWidget extends ObjectSelectionList<TextFieldListWidget
             if (index >= 0) {
               TextFieldListWidget.this.removeTextField(index);
               if (!children().isEmpty()) {
-                final Entry nearbyEntry = TextFieldListWidget.this.children().get(Mth.clamp(index - 1, 0, children().size() - 1));
+                final Entry nearbyEntry = TextFieldListWidget.this.children().get(Math.clamp(index - 1, 0, children().size() - 1));
                 TextFieldListWidget.this.setFocusedAndSelected(nearbyEntry, false, false);
               }
             }

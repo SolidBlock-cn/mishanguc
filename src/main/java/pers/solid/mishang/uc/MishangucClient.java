@@ -12,14 +12,14 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.color.block.BlockTintSource;
-import net.minecraft.client.color.item.ItemTintSources;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
-import net.minecraft.client.renderer.item.properties.conditional.ConditionalItemModelProperties;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
-import net.minecraft.client.renderer.item.properties.select.SelectItemModelProperties;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Registry;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.component.TooltipDisplay;
@@ -94,13 +94,13 @@ public class MishangucClient implements ClientModInitializer {
   }
 
   private static void registerItemProperties() {
-    SelectItemModelProperties.ID_MAPPER.put(Mishanguc.id("color_mixture_type"), ColorMixtureTypeProperty.TYPE);
-    SelectItemModelProperties.ID_MAPPER.put(Mishanguc.id("carrying_tool_type"), CarryingToolTypeProperty.TYPE);
-    RangeSelectItemModelProperties.ID_MAPPER.put(Mishanguc.id("transparency"), TransparencyPropertyProperty.CODEC);
-    RangeSelectItemModelProperties.ID_MAPPER.put(Mishanguc.id("explosion_power"), ExplosionPowerProperty.CODEC);
-    ConditionalItemModelProperties.ID_MAPPER.put(Mishanguc.id("explosion_create_fire"), ExplosionCreateFireProperty.CODEC);
-    RangeSelectItemModelProperties.ID_MAPPER.put(Mishanguc.id("fast_building_range"), FastBuildingRangeProperty.CODEC);
-    ItemTintSources.ID_MAPPER.put(Mishanguc.id("color"), ColoredTintSource.CODEC);
+    Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("color_mixture_type"), ColorMixtureTypeProperty.TYPE);
+    Registry.register(BuiltInClientRegistries.SELECT_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("carrying_tool_type"), CarryingToolTypeProperty.TYPE);
+    Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("transparency"), TransparencyPropertyProperty.CODEC);
+    Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("explosion_power"), ExplosionPowerProperty.CODEC);
+    Registry.register(BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("explosion_create_fire"), ExplosionCreateFireProperty.CODEC);
+    Registry.register(BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE, Mishanguc.id("fast_building_range"), FastBuildingRangeProperty.CODEC);
+    Registry.register(BuiltInClientRegistries.ITEM_TINT_SOURCE_TYPE, Mishanguc.id("color"), ColoredTintSource.CODEC);
   }
 
   private static void registerNetworking() {
@@ -181,13 +181,14 @@ public class MishangucClient implements ClientModInitializer {
 
   private static void registerBlockEntityRenderers() {
     // 注册方块实体渲染器
-    BlockEntityRenderers.register(MishangucBlockEntities.HUNG_SIGN_BLOCK_ENTITY, HungSignBlockEntityRenderer::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.COLORED_HUNG_SIGN_BLOCK_ENTITY, HungSignBlockEntityRenderer::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.COLORED_WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.FULL_WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer<FullWallSignBlockEntity>::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.STANDING_SIGN_BLOCK_ENTITY, StandingSignBlockEntityRenderer::new);
-    BlockEntityRenderers.register(MishangucBlockEntities.COLORED_STANDING_SIGN_BLOCK_ENTITY, StandingSignBlockEntityRenderer::new);
+    final WritableRegistry<BlockEntityRendererProvider<?, ?>> registry = (WritableRegistry<BlockEntityRendererProvider<?, ?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER;
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.HUNG_SIGN_BLOCK_ENTITY, HungSignBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.COLORED_HUNG_SIGN_BLOCK_ENTITY, HungSignBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.COLORED_WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.FULL_WALL_SIGN_BLOCK_ENTITY, WallSignBlockEntityRenderer<FullWallSignBlockEntity>::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.STANDING_SIGN_BLOCK_ENTITY, StandingSignBlockEntityRenderer::new);
+    BlockEntityRenderers.register(registry, MishangucBlockEntities.COLORED_STANDING_SIGN_BLOCK_ENTITY, StandingSignBlockEntityRenderer::new);
   }
 
   private static void registerRenderEvents() {

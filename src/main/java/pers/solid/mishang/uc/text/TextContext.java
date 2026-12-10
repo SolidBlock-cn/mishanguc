@@ -13,7 +13,7 @@ import net.fabricmc.api.Environment;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.*;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
@@ -53,7 +53,7 @@ public class TextContext implements Cloneable {
     }, ei -> ei.map(Collections::singletonList, textContexts -> textContexts)), x -> x.size() == 1 ? Either.right(Either.left(x.get(0))) : Either.right(Either.right(x)));
   }
 
-  public static final StreamCodec<RegistryFriendlyByteBuf, TextContext> PACKET_CODEC = StreamCodec.ofMember((value, buf) -> buf.writeNbt(value.createNbt(buf.registryAccess())), buf -> TextContext.fromNbt(buf.readNbt(), buf.registryAccess()));
+  public static final StreamCodec<RegistryFriendlyByteBuf, TextContext> PACKET_CODEC = StreamCodec.ofMember((value, buf) -> buf.writeNbt(value.createNbt(buf.registries())), buf -> TextContext.fromNbt(buf.readNbt(), buf.registries()));
 
   /**
    * 用于 {@link #flip()} 方法中，左右替换字符串。
@@ -194,7 +194,7 @@ public class TextContext implements Cloneable {
    * @param nbt NBT 复合标签或者字符串。
    * @return 新的 TextContext 对象。
    */
-  public static TextContext fromNbt(Tag nbt, HolderLookup.@Nullable Provider registryLookup) {
+  public static TextContext fromNbt(Tag nbt, HolderGetter.@Nullable Provider registryLookup) {
     return fromNbt(nbt, new TextContext(), registryLookup);
   }
 
@@ -206,7 +206,7 @@ public class TextContext implements Cloneable {
    * @return 新的 TextContext 对象。
    */
   @Contract(value = "_, _, _ -> param2", mutates = "param2")
-  public static TextContext fromNbt(Tag nbt, TextContext defaults, HolderLookup.@Nullable Provider registryLookup) {
+  public static TextContext fromNbt(Tag nbt, TextContext defaults, HolderGetter.@Nullable Provider registryLookup) {
     if (nbt instanceof StringTag(String value)) {
       defaults.text = Component.literal(value);
     } else if (nbt instanceof CompoundTag nbtCompound) {
@@ -231,7 +231,7 @@ public class TextContext implements Cloneable {
    * @param nbt NBT 复合标签。
    */
   @Contract(mutates = "this")
-  public void readNbt(CompoundTag nbt, HolderLookup.@Nullable Provider registryLookup) {
+  public void readNbt(CompoundTag nbt, HolderGetter.@Nullable Provider registryLookup) {
     final String textJson = nbt.getStringOr("textJson", null);
     if (!Strings.isNullOrEmpty(textJson)) {
       try {
@@ -404,7 +404,7 @@ public class TextContext implements Cloneable {
    *            <pre>{@code  new NbtCompound()}</pre>
    */
   @Contract(mutates = "param1")
-  public void writeNbt(CompoundTag nbt, HolderLookup.@Nullable Provider registryLookup) {
+  public void writeNbt(CompoundTag nbt, HolderGetter.@Nullable Provider registryLookup) {
     if (text != null) {
       nbt.store("text", ComponentSerialization.CODEC, registryLookup == null ? NbtOps.INSTANCE : registryLookup.createSerializationContext(NbtOps.INSTANCE), text);
     } else {
@@ -481,9 +481,9 @@ public class TextContext implements Cloneable {
   }
 
   @Contract("_ -> new")
-  public final CompoundTag createNbt(HolderLookup.@Nullable Provider registryLookup) {
+  public final CompoundTag createNbt(HolderGetter.@Nullable Provider registries) {
     final CompoundTag nbtCompound = new CompoundTag();
-    writeNbt(nbtCompound, registryLookup);
+    writeNbt(nbtCompound, registries);
     return nbtCompound;
   }
 

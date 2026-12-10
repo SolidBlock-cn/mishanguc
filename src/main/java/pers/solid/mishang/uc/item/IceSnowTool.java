@@ -4,7 +4,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.dispenser.BlockSource;
-import net.minecraft.core.dispenser.DispenseItemBehavior;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -32,10 +31,9 @@ import pers.solid.mishang.uc.util.WithMishangTooltip;
 
 import java.util.List;
 
-public class IceSnowTool extends Item implements MishangucItem, DispenseItemBehavior, HotbarScrollInteraction, WithMishangTooltip {
+public class IceSnowTool extends Item implements MishangucItem, HotbarScrollInteraction, WithMishangTooltip {
   public IceSnowTool(Properties settings) {
     super(settings.component(MishangucComponents.STRENGTH, 4));
-    DispenserBlock.registerBehavior(this, this);
   }
 
   @Override
@@ -78,7 +76,7 @@ public class IceSnowTool extends Item implements MishangucItem, DispenseItemBeha
    * @see IceBlock
    * @see ServerLevel#tickChunk
    */
-  public void applyIce(ServerLevel world, Vec3 pos, int strength) {
+  public static void applyIce(ServerLevel world, Vec3 pos, int strength) {
     final float probability = getProbability(strength);
     final int range = getRange(strength);
     final BlockPos centerBlockPos = BlockPos.containing(pos);
@@ -128,12 +126,12 @@ public class IceSnowTool extends Item implements MishangucItem, DispenseItemBeha
 
       // 结冰
       final BlockState blockState = world.getBlockState(blockPos);
-      if (blockState.getBlock() instanceof IceBlock) {
+      if (blockState.getBlock() instanceof IceBlock iceBlock) {
         if (world.environmentAttributes().getValue(EnvironmentAttributes.WATER_EVAPORATES, pos)) {
           world.removeBlock(blockPos, false);
         } else {
-          world.setBlockAndUpdate(blockPos, IceBlock.meltsInto());
-          world.neighborChanged(blockPos, IceBlock.meltsInto().getBlock(), null);
+          world.setBlockAndUpdate(blockPos, iceBlock.meltsInto());
+          world.neighborChanged(blockPos, iceBlock.meltsInto().getBlock(), null);
         }
       }
 
@@ -146,8 +144,7 @@ public class IceSnowTool extends Item implements MishangucItem, DispenseItemBeha
     world.sendParticles(ParticleTypes.SMOKE, pos.x, pos.y, pos.z, (int) Math.pow((range * 2 + 1), 3) / 16, range, range, range, 0);
   }
 
-  @Override
-  public ItemStack dispense(BlockSource pointer, ItemStack stack) {
+  public static ItemStack dispense(BlockSource pointer, ItemStack stack) {
     final int strength = getStrength(stack);
     applyIce(pointer.level(), Vec3.atCenterOf(pointer.pos().relative(pointer.state().getValue(DispenserBlock.FACING), getRange(strength))), strength);
     stack.hurtAndBreak(strength + 1, pointer.level(), null, item -> {});
@@ -159,11 +156,11 @@ public class IceSnowTool extends Item implements MishangucItem, DispenseItemBeha
   }
 
   public static float getProbability(int strength) {
-    return Mth.clamp(0.7f + strength * 0.1f, 0.7f, 1f);
+    return Math.clamp(0.7f + strength * 0.1f, 0.7f, 1f);
   }
 
   public static int getRange(int strength) {
-    return Mth.clamp(4 + strength * strength / 2, 4, 64);
+    return Math.clamp(4 + strength * strength / 2, 4, 64);
   }
 
   @Override

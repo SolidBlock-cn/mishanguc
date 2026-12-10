@@ -33,10 +33,10 @@
   "depends": {
     "fabricloader": "*",
     "fabric-api": "*",
-    "minecraft": "~26.3"
+    "minecraft": "~26.4"
   },
   "custom": {
-    "branch": "26.3",
+    "branch": "26.4",
     "modmenu": {
       "links": {
         "mcmod.cn": "https://www.mcmod.cn/class/5743.html",

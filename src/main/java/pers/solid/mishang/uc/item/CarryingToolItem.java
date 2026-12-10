@@ -5,7 +5,7 @@ import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.api.EnvironmentInterface;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
@@ -414,7 +414,7 @@ public class CarryingToolItem extends BlockToolItem
 
   @Environment(EnvType.CLIENT)
   @Override
-  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelRenderContext context, BlockOutlineRenderState outlineRenderState) {
+  public boolean renderBlockOutline(Player player, ItemStack itemStack, LevelSubmitContext context, BlockOutlineRenderState outlineRenderState) {
     final MishangRenderState data = context.levelState().getData(MISHANG_BLOCK_OUTLINE);
     if (!(data instanceof CarryingToolState state)) return true;
 
@@ -457,7 +457,7 @@ public class CarryingToolItem extends BlockToolItem
 
   @Environment(EnvType.CLIENT)
   @Override
-  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelRenderContext context) {
+  public void renderBeforeOutline(LocalPlayer player, ItemStack stack, LevelSubmitContext context) {
     // 只在使用主手且有权限时持有此物品时进行渲染。
     final MishangRenderState data = context.levelState().getData(MISHANG_BLOCK_OUTLINE);
     if (!(data instanceof CarryingToolState state)) return;

@@ -8,6 +8,7 @@ import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
@@ -41,7 +42,7 @@ public sealed interface CarryingToolData extends TooltipProvider {
         BlockState.CODEC.fieldOf("state").forGetter(HoldingBlockState::state),
         CompoundTag.CODEC.optionalFieldOf("block_entity_tag").forGetter(HoldingBlockState::blockEntityTag)
     ).apply(i, HoldingBlockState::new));
-    public static final StreamCodec<RegistryFriendlyByteBuf, HoldingBlockState> PACKET_CODEC = StreamCodec.composite(ByteBufCodecs.fromCodec(BlockState.CODEC), HoldingBlockState::state, ByteBufCodecs.OPTIONAL_COMPOUND_TAG, HoldingBlockState::blockEntityTag, HoldingBlockState::new);
+    public static final StreamCodec<RegistryFriendlyByteBuf, HoldingBlockState> PACKET_CODEC = StreamCodec.composite(ByteBufCodecs.fromCodec(BlockState.CODEC, NbtAccounter::defaultQuota), HoldingBlockState::state, ByteBufCodecs.OPTIONAL_COMPOUND_TAG, HoldingBlockState::blockEntityTag, HoldingBlockState::new); // todo check NbtAccounter
 
     @Override
     public short type() {

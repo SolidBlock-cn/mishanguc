@@ -7,7 +7,6 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -86,17 +85,17 @@ public class MishangucBlocks {
   protected static final BlockBehaviour.Properties CYAN_WALL_LIGHT_SETTINGS =
       BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_CYAN).lightLevel(CONSTANT_15).strength(0.2f).noCollision();
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties ORANGE_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.ORANGE).lightLevel(CONSTANT_15).strength(0.2f);
+  protected static final BlockBehaviour.Properties ORANGE_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).lightLevel(CONSTANT_15).strength(0.2f);
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties ORANGE_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.ORANGE).lightLevel(CONSTANT_15).strength(0.2f).noCollision();
+  protected static final BlockBehaviour.Properties ORANGE_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_ORANGE).lightLevel(CONSTANT_15).strength(0.2f).noCollision();
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties GREEN_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.GREEN).lightLevel(CONSTANT_15).strength(0.2f);
+  protected static final BlockBehaviour.Properties GREEN_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).lightLevel(CONSTANT_15).strength(0.2f);
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties GREEN_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.GREEN).lightLevel(CONSTANT_15).noCollision();
+  protected static final BlockBehaviour.Properties GREEN_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_GREEN).lightLevel(CONSTANT_15).noCollision();
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties PINK_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.PINK).lightLevel(CONSTANT_15).strength(0.2f);
+  protected static final BlockBehaviour.Properties PINK_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).lightLevel(CONSTANT_15).strength(0.2f);
   @ApiStatus.AvailableSince("1.1.0")
-  protected static final BlockBehaviour.Properties PINK_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(DyeColor.PINK).lightLevel(CONSTANT_15).noCollision();
+  protected static final BlockBehaviour.Properties PINK_WALL_LIGHT_SETTINGS = BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PINK).lightLevel(CONSTANT_15).noCollision();
 
   /**
    * 自动注册一个类中的所有静态常量字段的方块，同时创建并注册对应的物品。

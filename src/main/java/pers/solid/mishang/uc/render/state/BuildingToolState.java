@@ -2,7 +2,7 @@ package pers.solid.mishang.uc.render.state;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.longs.LongObjectPair;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
@@ -20,7 +20,7 @@ public class BuildingToolState implements MishangRenderState {
   public final List<LongObjectPair<VoxelShape>> orangeShapes = new ArrayList<>();
   public boolean showVanillaOutline = false;
 
-  public static boolean render(LevelRenderContext context) {
+  public static boolean render(LevelSubmitContext context) {
     if (!(context.levelState().getData(MishangRenderStateProvider.MISHANG_BLOCK_OUTLINE) instanceof BuildingToolState state)) {
       return true;
     }

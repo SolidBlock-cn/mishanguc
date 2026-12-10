@@ -104,7 +104,7 @@ public class CornerLightBlock extends HorizontalDirectionalBlock
 
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? WATER.getSource() : super.getFluidState(state);
   }
 
 

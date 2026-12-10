@@ -1,7 +1,7 @@
 package pers.solid.mishang.uc.blockentity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
@@ -72,7 +72,7 @@ public class SimpleColoredBlockEntity extends BlockEntity implements ColoredBloc
   }
 
   @Override
-  public CompoundTag getUpdateTag(HolderLookup.Provider registryLookup) {
-    return saveWithoutMetadata(registryLookup);
+  public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+    return saveWithoutMetadata(registries);
   }
 }

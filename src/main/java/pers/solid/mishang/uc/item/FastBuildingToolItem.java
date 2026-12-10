@@ -4,7 +4,7 @@ import it.unimi.dsi.fastutil.longs.LongObjectPair;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionContext;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelSubmitContext;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -200,7 +200,7 @@ public class FastBuildingToolItem extends BlockToolItem implements HotbarScrollI
   public boolean renderBlockOutline(
       Player player,
       ItemStack itemStack,
-      LevelRenderContext context,
+      LevelSubmitContext context,
       BlockOutlineRenderState outlineRenderState) {
     return BuildingToolState.render(context);
   }
