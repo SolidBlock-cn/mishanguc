@@ -11,6 +11,7 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.core.BlockPos;
@@ -424,31 +425,32 @@ public class CarryingToolItem extends BlockToolItem
     final double cameraY = cameraPos.y;
     final double cameraZ = cameraPos.z;
 
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
     if (state.cyanShape != null && state.cyanPos != null) {
       poseStack.pushPose();
       poseStack.translate(state.cyanPos.getX() - cameraX, state.cyanPos.getY() - cameraY, state.cyanPos.getZ() - cameraZ);
-      context.submitNodeCollector().submitShapeOutline(poseStack, state.cyanShape, RenderTypes.lines(), OUTLINE_COLOR_CYAN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
+      context.submitNodeCollector().submitShapeOutline(poseStack, state.cyanShape, outlineRenderType, OUTLINE_COLOR_CYAN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
       poseStack.popPose();
     }
 
     if (state.blueShape != null && state.bluePos != null) {
       poseStack.pushPose();
       poseStack.translate(state.bluePos.getX() - cameraX, state.bluePos.getY() - cameraY, state.bluePos.getZ() - cameraZ);
-      context.submitNodeCollector().submitShapeOutline(poseStack, state.blueShape, RenderTypes.lines(), OUTLINE_COLOR_BLUE, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
+      context.submitNodeCollector().submitShapeOutline(poseStack, state.blueShape, outlineRenderType, OUTLINE_COLOR_BLUE, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
       poseStack.popPose();
     }
 
     if (state.redShape != null && state.redPos != null) {
       poseStack.pushPose();
       poseStack.translate(state.redPos.getX() - cameraX, state.redPos.getY() - cameraY, state.redPos.getZ() - cameraZ);
-      context.submitNodeCollector().submitShapeOutline(poseStack, state.redShape, RenderTypes.lines(), OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
+      context.submitNodeCollector().submitShapeOutline(poseStack, state.redShape, outlineRenderType, OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
       poseStack.popPose();
     }
 
     if (state.orangeShape != null && state.orangePos != null) {
       poseStack.pushPose();
       poseStack.translate(state.orangePos.getX() - cameraX, state.orangePos.getY() - cameraY, state.orangePos.getZ() - cameraZ);
-      context.submitNodeCollector().submitShapeOutline(poseStack, state.orangeShape, RenderTypes.lines(), OUTLINE_COLOR_ORANGE, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
+      context.submitNodeCollector().submitShapeOutline(poseStack, state.orangeShape, outlineRenderType, OUTLINE_COLOR_ORANGE, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), outlineRenderState.isTranslucent());
       poseStack.popPose();
     }
 
@@ -465,19 +467,20 @@ public class CarryingToolItem extends BlockToolItem
     final PoseStack poseStack = context.poseStack();
     final Vec3 cameraPos = context.levelState().cameraRenderState.pos;
 
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
     if (state.cyanEntityPos != null) {
       final float width = state.cyanEntityWidth;
       final float height = state.cyanEntityHeight;
       final Vec3 pos = state.cyanEntityPos;
       poseStack.pushPose();
       poseStack.translate(pos.x - cameraPos.x, pos.y - cameraPos.y, pos.z - cameraPos.z);
-      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.box(-width / 2, 0, -width / 2, width / 2, height, width / 2), RenderTypes.lines(), OUTLINE_COLOR_CYAN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
+      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.box(-width / 2, 0, -width / 2, width / 2, height, width / 2), outlineRenderType, OUTLINE_COLOR_CYAN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
       poseStack.popPose();
     }
     if (state.redEntityBoundingBox != null) {
       poseStack.pushPose();
       poseStack.translate(state.redEntityPos.x - cameraPos.x, state.redEntityPos.y - cameraPos.y, state.redEntityPos.z - cameraPos.z);
-      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.create(state.redEntityBoundingBox.move(-state.redEntityPos.x, -state.redEntityPos.y, -state.redEntityPos.z)), RenderTypes.lines(), OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
+      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.create(state.redEntityBoundingBox.move(-state.redEntityPos.x, -state.redEntityPos.y, -state.redEntityPos.z)), outlineRenderType, OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
       poseStack.popPose();
     }
   }

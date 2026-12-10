@@ -10,6 +10,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
@@ -79,10 +80,11 @@ public class WallSignBlockEntityRenderer<T extends WallSignBlockEntity> implemen
       if (mainHandStackItem instanceof final BlockItem blockItem
           && INVISIBLE_BLOCKS.contains(blockItem.getBlock())) {
         boolean glowing = state.isGlowingBlock;
+        final RenderType outlineRenderType = Minecraft.getInstance().gameRenderer.useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
         queue.submitShapeOutline(
             matrices,
             state.voxelShape,
-            RenderTypes.lines(),
+            outlineRenderType,
             glowing ? OUTLINE_COLOR_GLOWING : OUTLINE_COLOR_ORDINAL,
             Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
             true
@@ -94,9 +96,9 @@ public class WallSignBlockEntityRenderer<T extends WallSignBlockEntity> implemen
     final Direction facing = state.facing;
     final AttachFace face = state.face;
     matrices.mulPose(new Matrix4f()
-        .rotateX( // todo 可能需要化为弧度
-            Mth.DEG_TO_RAD * (face == AttachFace.CEILING ? 90 : face == AttachFace.FLOOR ? -90 : 0))
-        .rotateY(Mth.DEG_TO_RAD * -facing.toYRot()));
+        .rotateY(Mth.DEG_TO_RAD * -facing.toYRot())
+        .rotateX(
+            face == AttachFace.CEILING ? Mth.HALF_PI : face == AttachFace.FLOOR ? -Mth.HALF_PI : 0));
     if (face != AttachFace.WALL) {
       matrices.mulPose(new Matrix4f().rotateZ(Mth.PI));
     }

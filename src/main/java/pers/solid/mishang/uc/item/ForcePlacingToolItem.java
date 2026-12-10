@@ -10,6 +10,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
@@ -199,13 +200,14 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
     double cameraX = cameraPos.x;
     double cameraY = cameraPos.y;
     double cameraZ = cameraPos.z;
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
     if (state.cyanShape != null && state.cyanPos != null) {
       poseStack.pushPose();
       poseStack.translate(state.cyanPos.getX() - cameraX, state.cyanPos.getY() - cameraY, state.cyanPos.getZ() - cameraZ);
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.cyanShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_CYAN,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           outlineRenderState.isTranslucent());
@@ -218,7 +220,7 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.blueShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_BLUE,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           outlineRenderState.isTranslucent());
@@ -230,7 +232,7 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.redShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_RED,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           outlineRenderState.isTranslucent());
@@ -242,7 +244,7 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.yellowShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_ORANGE,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           outlineRenderState.isTranslucent());
@@ -299,7 +301,8 @@ public class ForcePlacingToolItem extends BlockToolItem implements InteractsWith
     if (state.hitEntityPos != null && state.hitEntityBoundingBox != null) {
       poseStack.pushPose();
       poseStack.translate(state.hitEntityPos.x - cameraPos.x, state.hitEntityPos.y - cameraPos.y, state.hitEntityPos.z - cameraPos.z);
-      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.create(state.hitEntityBoundingBox.move(-state.hitEntityPos.x, -state.hitEntityPos.y, -state.hitEntityPos.z)), RenderTypes.lines(), OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), false);
+      final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
+      context.submitNodeCollector().submitShapeOutline(poseStack, Shapes.create(state.hitEntityBoundingBox.move(-state.hitEntityPos.x, -state.hitEntityPos.y, -state.hitEntityPos.z)), outlineRenderType, OUTLINE_COLOR_RED, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), false);
       poseStack.popPose();
     }
   }

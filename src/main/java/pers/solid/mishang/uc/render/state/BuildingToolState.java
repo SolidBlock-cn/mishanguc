@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import it.unimi.dsi.fastutil.longs.LongObjectPair;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
@@ -29,6 +30,7 @@ public class BuildingToolState implements MishangRenderState {
     final Vec3 cameraPos = context.levelState().cameraRenderState.pos;
     final PoseStack poseStack = context.poseStack();
 
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
     for (LongObjectPair<VoxelShape> pair : state.cyanShapes) {
       mutable.set(pair.leftLong());
 
@@ -37,7 +39,7 @@ public class BuildingToolState implements MishangRenderState {
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           pair.right(),
-          RenderTypes.lines(),
+          outlineRenderType,
           BlockToolItem.OUTLINE_COLOR_CYAN,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           true);
@@ -51,7 +53,7 @@ public class BuildingToolState implements MishangRenderState {
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           pair.right(),
-          RenderTypes.lines(),
+          outlineRenderType,
           BlockToolItem.OUTLINE_COLOR_BLUE,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           true);
@@ -65,7 +67,7 @@ public class BuildingToolState implements MishangRenderState {
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           pair.right(),
-          RenderTypes.lines(),
+          outlineRenderType,
           BlockToolItem.OUTLINE_COLOR_RED,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           true);
@@ -79,7 +81,7 @@ public class BuildingToolState implements MishangRenderState {
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           pair.right(),
-          RenderTypes.lines(),
+          outlineRenderType,
           BlockToolItem.OUTLINE_COLOR_ORANGE,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           true);

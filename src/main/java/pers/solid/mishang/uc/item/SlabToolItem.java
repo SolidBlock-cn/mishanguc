@@ -18,6 +18,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.core.BlockPos;
@@ -267,10 +268,11 @@ public class SlabToolItem extends Item implements RendersBlockOutline, Mishanguc
 
       poseStack.pushPose();
       poseStack.translate(pos.getX() - cameraPos.x, pos.getY() - cameraPos.y, pos.getZ() - cameraPos.z);
+      final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.slabShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_TRANSLUCENT_BLACK,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           outlineRenderState.isTranslucent());

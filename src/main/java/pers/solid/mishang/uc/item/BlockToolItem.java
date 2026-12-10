@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.BlockOutlineRenderState;
 import net.minecraft.core.BlockPos;
@@ -168,10 +169,11 @@ public abstract class BlockToolItem extends Item implements RendersBlockOutline 
     poseStack.pushPose();
     poseStack.translate(blockPos.getX() - cameraPos.x, blockPos.getY() - cameraPos.y, blockPos.getZ() - cameraPos.z);
 
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
     context.submitNodeCollector().submitShapeOutline(
         poseStack,
         outlineRenderState.shape(),
-        RenderTypes.lines(),
+        outlineRenderType,
         OUTLINE_COLOR_GREEN,
         Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
         outlineRenderState.isTranslucent()
@@ -180,7 +182,7 @@ public abstract class BlockToolItem extends Item implements RendersBlockOutline 
       context.submitNodeCollector().submitShapeOutline(
           poseStack,
           state.lightGreenShape,
-          RenderTypes.lines(),
+          outlineRenderType,
           OUTLINE_COLOR_LIGHT_GREEN,
           Minecraft.getInstance().getWindow().getAppropriateLineWidth(),
           true

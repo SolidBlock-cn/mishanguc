@@ -9,6 +9,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.ARGB;
@@ -68,7 +69,9 @@ public abstract class BlockToolItemWithEntity extends BlockToolItem implements R
     final Vec3 cameraPos = context.levelState().cameraRenderState.pos;
     poseStack.pushPose();
     poseStack.translate(-cameraPos.x, -cameraPos.y, -cameraPos.z);
-    context.submitNodeCollector().submitShapeOutline(poseStack, state.greenEntityShape, RenderTypes.lines(), OUTLINE_COLOR_GREEN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
+    final RenderType outlineRenderType = context.gameRenderer().useImprovedTransparency() ? RenderTypes.linesTranslucentNoDepthWrite() : RenderTypes.linesTranslucent();
+    ;
+    context.submitNodeCollector().submitShapeOutline(poseStack, state.greenEntityShape, outlineRenderType, OUTLINE_COLOR_GREEN, Minecraft.getInstance().getWindow().getAppropriateLineWidth(), true);
     poseStack.popPose();
   }
 }
